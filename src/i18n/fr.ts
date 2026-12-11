@@ -20,8 +20,7 @@ export const fr = {
   headline: "Toute votre session à l'<em>ÉTS</em>, dans une app",
   lead: "Vos notes, votre horaire et votre courriel de l'ÉTS, au même endroit. Gratuit et sans publicité, sur iPhone et Android.",
   play: 'Télécharger sur Google Play',
-  appStore: "Télécharger sur l'App Store",
-  appStoreSoon: 'App Store, bientôt',
+  appStore: "Télécharger dans l'App Store",
   homeAlt: "L'accueil d'ÉTS+, avec la session, la prochaine évaluation, l'horaire du jour et les dernières notes",
 
   parts: [

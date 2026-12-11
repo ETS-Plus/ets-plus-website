@@ -3,7 +3,7 @@
 // figures, and the questions. Its words come from i18n/fr.ts and en.ts.
 import Base from '../layouts/Base.astro'
 import type { Text } from '../i18n/fr'
-import { APP_STORE, APP_STORE_LIVE, PLAY } from '../site'
+import { APP_STORE, PLAY } from '../site'
 import Part from './Part.astro'
 
 interface Props {
@@ -11,7 +11,8 @@ interface Props {
 }
 
 const { t } = Astro.props
-const shot = (name: string) => `/img/${t.lang.slice(0, 2)}-${name}.webp`
+const code = t.lang.slice(0, 2)
+const shot = (name: string) => `/img/${code}-${name}.webp`
 ---
 
 <Base t={t} title={t.title} description={t.description} path={t.home} alternate={t.other.home}>
@@ -20,9 +21,9 @@ const shot = (name: string) => `/img/${t.lang.slice(0, 2)}-${name}.webp`
     <div class="hero-text">
       <h1 class="headline" set:html={t.headline} />
       <p class="lead">{t.lead}</p>
-      <div class="actions">
-        <a class="btn" href={PLAY}>{t.play}</a>
-        {APP_STORE_LIVE ? <a class="arrow-link" href={APP_STORE}>{t.appStore}</a> : <span class="mono muted">{t.appStoreSoon}</span>}
+      <div class="stores">
+        <a href={PLAY}><img src={`/img/badges/google-play-${code}.png`} height="56" alt={t.play} /></a>
+        <a href={APP_STORE}><img src={`/img/badges/app-store-${code}.svg`} height="56" alt={t.appStore} /></a>
       </div>
     </div>
     <figure class="phone">
@@ -112,11 +113,23 @@ const shot = (name: string) => `/img/${t.lang.slice(0, 2)}-${name}.webp`
     color: var(--muted);
   }
 
-  .actions {
+  /* The stores' own badges, unaltered as their guidelines ask: both black, at one height, on
+     either theme (Google only makes its badge in black) */
+  .stores {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 16px 32px;
+    gap: 12px 16px;
+  }
+
+  .stores img {
+    height: 56px;
+    width: auto;
+    transition: opacity 0.15s ease;
+  }
+
+  .stores a:hover img {
+    opacity: 0.8;
   }
 
   .hero .phone {

@@ -20,7 +20,6 @@ export const en: Text = {
   lead: 'Your ÉTS grades, schedule and mail, all in one place. Free and ad-free, on iPhone and Android.',
   play: 'Get it on Google Play',
   appStore: 'Download on the App Store',
-  appStoreSoon: 'App Store, coming soon',
   homeAlt: "ÉTS+'s home screen, with the term, the next evaluation, today's classes and the latest grades",
 
   parts: [

@@ -1,7 +1,7 @@
 /*
  * ÉTS+, a Studio Synocti product page, built on synocti.ca's rules: a strict 12-column Swiss grid
  * (narrow column of 3 for labels, wide column of 9 for titles and content), light poster
- * headlines, Red Hat type, thin rules, square corners, flat surfaces, one solid button for the
+ * headlines, Red Hat type, thin rules, square corners, flat surfaces, the stores' badges for the
  * main action and arrow links for the rest. The app's own red is the one accent.
  *
  * This file holds the tokens and what every page shares; each component styles its own parts.
@@ -150,29 +150,7 @@ img {
   color: var(--muted);
 }
 
-/* Buttons: one solid block in ink for the main action; everything else is an arrow link */
-.btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 48px;
-  padding: 12px 22px;
-  border: 1px solid var(--text);
-  background: var(--text);
-  color: var(--bg);
-  font-weight: 500;
-  text-decoration: none;
-  transition:
-    background 0.15s ease,
-    border-color 0.15s ease;
-}
-
-.btn:hover {
-  background: var(--accent-hover);
-  border-color: var(--accent-hover);
-  color: var(--on-accent);
-}
-
+/* Links that lead on: an underline and an arrow */
 .arrow-link {
   display: inline-flex;
   align-items: center;
