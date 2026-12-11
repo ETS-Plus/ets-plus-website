@@ -1,0 +1,40 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<meta name="robots" content="noindex">
+<!-- The share card (1200 x 630), rendered to og-fr.png / og-en.png by render.sh. ?lang=en for English. -->
+<style>
+  @font-face { font-family: 'Red Hat Display'; src: url('../fonts/RedHatDisplay.woff2') format('woff2'); font-weight: 400 500; }
+  @font-face { font-family: 'Red Hat Mono'; src: url('../fonts/RedHatMono.woff2') format('woff2'); font-weight: 400; }
+  h1 { font-family: 'Red Hat Display', sans-serif; font-weight: 500; margin: 0; }
+</style>
+<style>
+  :root { color-scheme: light; }
+  html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; background: #fff; color: #16181d; }
+  .card { position: relative; display: grid; grid-template-columns: 1fr 300px; gap: 48px; height: 630px; padding: 56px 64px 0; box-sizing: border-box; }
+  .card::before { content: ''; position: absolute; left: 64px; right: 64px; top: 56px; height: 1px; background: #16181d; }
+  .left { display: flex; flex-direction: column; padding-top: 28px; }
+  .brand { display: flex; align-items: center; gap: 14px; font-family: 'Red Hat Display', sans-serif; font-weight: 500; font-size: 30px; letter-spacing: -0.02em; }
+  .brand img { width: 52px; height: 52px; border-radius: 12px; }
+  h1 { margin-top: 44px; font-size: 76px; line-height: 0.96; letter-spacing: -0.05em; }
+  h1 em { font-style: normal; color: #d1022a; }
+  .foot { display: flex; justify-content: space-between; margin: auto 0 0; padding-bottom: 56px; font-family: 'Red Hat Mono', monospace; font-size: 20px; color: #5a5f6b; }
+  .shot { align-self: end; height: 560px; border: 1px solid #dcdee3; border-bottom: 0; border-radius: 36px 36px 0 0; overflow: hidden; }
+  .shot img { width: 100%; }
+</style></head>
+<body>
+<div class="card">
+  <div class="left">
+    <div class="brand"><img src="../img/icon-192.png" alt="">ÉTS+</div>
+    <h1 id="h"></h1>
+    <p class="foot"><span id="f"></span><span id="g"></span></p>
+  </div>
+  <div class="shot"><img id="s" alt=""></div>
+</div>
+<script>
+  const en = location.search.includes('lang=en');
+  document.getElementById('h').innerHTML = en ? 'Your whole term at <em>ÉTS</em>, in one app' : "Toute votre session à l'<em>ÉTS</em>, dans une app";
+  document.getElementById('f').textContent = en ? 'Grades · Schedule · Mail' : 'Notes · Horaire · Courriel';
+  document.getElementById('g').textContent = en ? 'iPhone and Android' : 'iPhone et Android';
+  document.getElementById('s').src = '../img/' + (en ? 'en' : 'fr') + '-ets-home.webp';
+</script>
+</body></html>

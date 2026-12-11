@@ -1,0 +1,612 @@
+/*
+ * ÉTS+, a Studio Synocti product page, built on synocti.ca's rules: a strict 12-column Swiss grid
+ * (narrow column of 3 for labels, wide column of 9 for titles and content), light poster
+ * headlines, Red Hat type, thin rules, square corners, flat surfaces, one solid button for the
+ * main action and arrow links for the rest. The app's own red is the one accent, as Verdary's
+ * green is on its page.
+ */
+
+@font-face {
+  font-family: 'Red Hat Display';
+  src: url('/fonts/RedHatDisplay.woff2') format('woff2');
+  font-weight: 400 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Red Hat Text';
+  src: url('/fonts/RedHatText.woff2') format('woff2');
+  font-weight: 400 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Red Hat Mono';
+  src: url('/fonts/RedHatMono.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light dark;
+
+  --bg: #ffffff;
+  --surface: #f6f6f8;
+  --text: #16181d;
+  --muted: #5a5f6b; /* 6.4:1 on white */
+  --line: #dcdee3;
+  --accent: #d1022a; /* the app's red, 5.6:1 on white */
+  --accent-hover: #a80222;
+  --on-accent: #ffffff;
+
+  --font-display: 'Red Hat Display', system-ui, sans-serif;
+  --font-text: 'Red Hat Text', system-ui, sans-serif;
+  --font-mono: 'Red Hat Mono', ui-monospace, monospace;
+  --step-0: 1.0625rem;
+  --step-1: 1.25rem;
+  --step-2: clamp(1.5rem, 1.2rem + 1vw, 1.875rem);
+  --step-3: clamp(2rem, 1.4rem + 2.2vw, 3.25rem);
+
+  --page: 1280px;
+  --gutter: clamp(20px, 4vw, 40px);
+  --column-gap: clamp(16px, 2vw, 32px);
+  --section: clamp(72px, 9vw, 136px);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #111317;
+    --surface: #1a1d23;
+    --text: #eceef2;
+    --muted: #a4a9b4; /* 8.1:1 on the dark page */
+    --line: #2b2f37;
+    --accent: #ff6b78; /* 6.9:1 on the dark page */
+    --accent-hover: #ff97a0;
+    --on-accent: #111317;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: var(--step-0) / 1.6 var(--font-text);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  line-height: 1.04;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+  margin: 0;
+}
+
+p {
+  margin: 0;
+  text-wrap: pretty;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+a {
+  color: inherit;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  transition: color 0.15s ease;
+}
+
+a:hover {
+  color: var(--accent);
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+.container {
+  width: 100%;
+  max-width: calc(var(--page) + 2 * var(--gutter));
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.mono {
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+/* Header: the mark on the left, two links on the right */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  height: 64px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 1.25rem;
+  letter-spacing: -0.02em;
+  text-decoration: none;
+}
+
+.brand img {
+  width: 32px;
+  height: 32px;
+  border-radius: 7px; /* the app icon's own corners */
+}
+
+.nav {
+  display: flex;
+  gap: 24px;
+  font-size: 0.9375rem;
+}
+
+.nav a {
+  text-decoration: none;
+}
+
+/* Buttons: one solid block in ink for the main action; everything else is an arrow link */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 12px 22px;
+  border: 1px solid var(--text);
+  background: var(--text);
+  color: var(--bg);
+  font-weight: 500;
+  text-decoration: none;
+  transition:
+    background 0.15s ease,
+    border-color 0.15s ease;
+}
+
+.btn:hover {
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
+  color: var(--on-accent);
+}
+
+.arrow-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  padding-bottom: 2px;
+  border-bottom: 1px solid currentColor;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.arrow-link::after {
+  content: '→';
+  transition: transform 0.2s var(--ease-out);
+}
+
+.arrow-link:hover::after {
+  transform: translateX(4px);
+}
+
+/* A phone screen: the app's real screenshot in a thin frame with the phone's own corners */
+.phone {
+  margin: 0;
+  border: 1px solid var(--line);
+  border-radius: 12% / 5.6%;
+  overflow: hidden;
+  background: var(--surface);
+  aspect-ratio: 1320 / 2868;
+  max-width: 340px;
+}
+
+.phone img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Hero: the poster split. The headline on 7 columns, the phone on the last 4 */
+.hero {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  column-gap: var(--column-gap);
+  row-gap: clamp(32px, 4vw, 56px);
+  padding-block: clamp(40px, 6vw, 96px) var(--section);
+}
+
+.hero-text {
+  grid-column: 1 / span 7;
+  align-self: center;
+  display: grid;
+  gap: 32px;
+  justify-items: start;
+}
+
+.headline {
+  font-size: clamp(3rem, 7.2vw, 6.5rem);
+  line-height: 0.94;
+  letter-spacing: -0.05em;
+}
+
+.headline em {
+  font-style: normal;
+  color: var(--accent);
+}
+
+.lead {
+  max-width: 34ch;
+  font-size: var(--step-1);
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 32px;
+}
+
+.hero .phone {
+  grid-column: 9 / -1;
+  justify-self: end;
+  width: 100%;
+}
+
+/* A part: an ink rule, the label on the narrow column, the title and content on the wide one */
+.part {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  column-gap: var(--column-gap);
+  padding-bottom: var(--section);
+}
+
+.part::before {
+  content: '';
+  grid-column: 1 / -1;
+  height: 1px;
+  background: var(--text);
+}
+
+.part > .label {
+  grid-column: 1 / span 3;
+  margin-top: 16px;
+}
+
+.part > .title {
+  grid-column: 4 / -1;
+  max-width: 18ch;
+  margin-top: clamp(32px, 4vw, 56px);
+  font-size: clamp(2.25rem, 4.4vw, 4.25rem);
+}
+
+.part > .body {
+  grid-column: 4 / -1;
+  display: grid;
+  grid-template-columns: subgrid;
+  row-gap: 40px;
+  margin-top: clamp(40px, 5vw, 64px);
+}
+
+/* A feature: what it does on 5 columns, its screen on 4 */
+.points {
+  grid-column: 1 / span 5;
+  display: grid;
+  align-content: start;
+}
+
+.points li {
+  padding-block: 16px;
+  border-top: 1px solid var(--line);
+}
+
+.points li:last-child {
+  border-bottom: 1px solid var(--line);
+}
+
+.body > .phone {
+  grid-column: 6 / -1;
+  justify-self: end;
+  width: 100%;
+  max-width: 320px;
+}
+
+/* Figures: a big value over a grey rule, its label under it in mono */
+.figures {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: var(--column-gap);
+  margin: 0;
+}
+
+.figures > div {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  gap: 8px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  container-type: inline-size;
+}
+
+.figures dd {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: min(5rem, 30cqi);
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+.figures dt {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  color: var(--muted);
+}
+
+.prose {
+  grid-column: 1 / span 6;
+  display: grid;
+  gap: 20px;
+  justify-items: start;
+}
+
+/* Questions: one ruled row each, the question on the left of the wide column */
+.faq {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: subgrid;
+  margin: 0;
+}
+
+.faq > div {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: subgrid;
+  row-gap: 8px;
+  padding-block: 20px;
+  border-top: 1px solid var(--line);
+}
+
+.faq dt {
+  grid-column: 1 / span 4;
+  font-weight: 500;
+}
+
+.faq dd {
+  grid-column: 5 / -1;
+  margin: 0;
+  color: var(--muted);
+}
+
+/* Footer: the same grid, ruled in ink */
+.footer {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  column-gap: var(--column-gap);
+  row-gap: 24px;
+  padding-bottom: 48px;
+  font-size: 0.9375rem;
+}
+
+.footer::before {
+  content: '';
+  grid-column: 1 / -1;
+  height: 1px;
+  background: var(--text);
+}
+
+.footer > :first-child {
+  grid-column: 1 / span 3;
+}
+
+.footer > .links {
+  grid-column: 4 / span 5;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+}
+
+.footer > .note {
+  grid-column: 9 / -1;
+}
+
+@media (max-width: 900px) {
+  .hero > *,
+  .part > *,
+  .footer > *,
+  .footer > :first-child,
+  .footer > .links,
+  .footer > .note {
+    grid-column: 1 / -1 !important;
+  }
+
+  .hero .phone {
+    justify-self: center;
+    max-width: 300px;
+  }
+
+  .part > .body {
+    grid-template-columns: 1fr;
+  }
+
+  .points,
+  .prose,
+  .figures,
+  .faq,
+  .faq > div,
+  .faq dt,
+  .faq dd,
+  .body > .phone {
+    grid-column: 1 / -1;
+  }
+
+  .faq,
+  .faq > div {
+    grid-template-columns: 1fr;
+  }
+
+  .body > .phone {
+    justify-self: center;
+    max-width: 280px;
+  }
+
+  .nav {
+    gap: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Legal page, as on synocti.ca: two facts under the title, the opening paragraph, then the
+   numbered sections as rows over grey rules, heading on the left, text on the right */
+.legal {
+  padding-top: clamp(24px, 4vw, 48px);
+}
+
+.legal > .body > * {
+  grid-column: 1 / -1;
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: subgrid;
+  row-gap: 16px;
+  margin: 0;
+}
+
+.facts > div {
+  grid-column: span 3;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+
+.facts dt {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  color: var(--muted);
+}
+
+.facts dd {
+  margin: 4px 0 0;
+}
+
+.legal > .body > .preamble {
+  grid-column: 1 / span 6;
+}
+
+.clauses {
+  display: grid;
+  grid-template-columns: subgrid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-bottom: 1px solid var(--line);
+}
+
+.clauses > li {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: subgrid;
+  align-items: baseline;
+  row-gap: 8px;
+  padding: 24px 0;
+  border-top: 1px solid var(--line);
+}
+
+.clauses h2 {
+  grid-column: 1 / 4;
+  display: grid;
+  grid-template-columns: 2em 1fr;
+  align-items: baseline;
+  font-size: var(--step-1);
+  letter-spacing: -0.02em;
+}
+
+.number {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.clauses .text {
+  grid-column: 4 / -1;
+}
+
+.text {
+  max-width: 62ch;
+}
+
+.text > * + * {
+  margin-top: 1em;
+}
+
+.text ul {
+  padding-left: 1.25em;
+  list-style: disc;
+}
+
+.text li + li {
+  margin-top: 0.4em;
+}
+
+@media (max-width: 900px) {
+  .facts,
+  .clauses,
+  .clauses > li {
+    grid-template-columns: 1fr;
+  }
+
+  .facts > div,
+  .legal > .body > .preamble,
+  .clauses h2,
+  .clauses .text {
+    grid-column: 1 / -1;
+  }
+}
