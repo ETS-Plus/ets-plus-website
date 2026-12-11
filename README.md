@@ -1,33 +1,37 @@
 # ÉTS+ website
 
-The ÉTS+ product page and privacy policy, at https://ets.synocti.ca. Plain HTML and one CSS file, served by GitHub Pages straight from `main`. There's no build step: a push to `main` is a deploy.
+The ÉTS+ product page and privacy policy, at https://ets.synocti.ca. Built with [Astro](https://astro.build) into plain static HTML, with no JavaScript sent to visitors. A push to `main` builds the site and publishes it to GitHub Pages (`.github/workflows/deploy.yml`).
 
-| Page | Address | File |
-|---|---|---|
-| Product (French) | `/` | `index.html` |
-| Product (English) | `/en/` | `en/index.html` |
-| Privacy (French) | `/confidentialite/` | `confidentialite/index.html` |
-| Privacy (English) | `/en/privacy/` | `en/privacy/index.html` |
+```sh
+npm install
+npm run dev      # http://localhost:4321
+npm run build    # writes dist/
+```
 
-The style follows synocti.ca: a 12-column grid, Red Hat type, thin rules and the app's red as the only accent. The privacy pages use the same layout as synocti.ca's legal pages.
+## Pages
 
-## Editing
+| Address | Source |
+|---|---|
+| `/` and `/en/` | `src/pages/index.astro` and `src/pages/en/index.astro`, both drawn by `src/components/Home.astro` |
+| `/confidentialite/` and `/en/privacy/` | `src/pages/confidentialite/index.astro` and `src/pages/en/privacy/index.astro` |
 
-- French and English are separate files. Change both.
-- The product pages are indexed and listed in `sitemap.xml`. The privacy pages carry `noindex`; don't add them to the sitemap.
-- When ÉTS+ goes live on the App Store, replace `<span class="mono muted">App Store, bientôt</span>` (and `App Store, coming soon` in English) with `<a class="arrow-link" href="https://apps.apple.com/ca/app/id6843851250">Télécharger sur l'App Store</a>` (English: `Download on the App Store`).
-- Share cards `img/og-fr.png` and `img/og-en.png` come from `og/card.html`. To re-render them, run `og/render.sh` from inside `og/` (it needs Playwright's headless Chrome).
-- `videos/suivi-de-trajet.mp4` is the trip-tracking video given to Google Play for the foreground location permission. Keep its address unchanged.
+- Every word outside the privacy policy is in `src/i18n/fr.ts` and `src/i18n/en.ts`. `en.ts` has the type of `fr.ts`, so the editor flags a key that's missing or extra in one language.
+- The privacy policy is written straight in its two pages, one `<Clause>` per section. The numbers count themselves.
+- Store links, the email address and the App Store switch (`APP_STORE_LIVE`) are in `src/site.ts`.
+- The style follows synocti.ca: a 12-column grid, Red Hat type, thin rules and the app's red as the only accent. Shared rules are in `src/styles/global.css`; each component styles its own parts.
+- The product pages are indexed and listed in `public/sitemap.xml`. The privacy pages carry `noindex`; don't add them to the sitemap.
+- Share cards `public/img/og-fr.png` and `og-en.png` come from `og/card.html`. To re-render them, run `og/render.sh` from inside `og/` (it needs Playwright's headless Chrome).
+- `public/videos/suivi-de-trajet.mp4` is the trip-tracking video given to Google Play for the foreground location permission. Keep its address unchanged.
 
 ## Hosting
 
-GitHub Pages: Settings → Pages → Deploy from a branch → `main`, root folder. The `CNAME` file sets the custom domain to `ets.synocti.ca`. `.nojekyll` makes Pages serve the files as they are.
+GitHub Pages: Settings → Pages → Source: **GitHub Actions**. Custom domain: `ets.synocti.ca`, with **Enforce HTTPS** turned on. The domain `synocti.ca` is verified in the ETS-Plus organization's Pages settings.
 
 Cloudflare DNS for `synocti.ca`:
 
 - `ets`: CNAME to `ets-plus.github.io`, **DNS only** (grey cloud), so GitHub can issue and renew the certificate.
 - `ets-plus-privacy`: the old privacy address, still used by older store listings. It's an AAAA record to `100::`, **proxied**, with a Cloudflare redirect rule (301):
-  - path starts with `/videos/` → `https://ets.synocti.ca` + the same path
+  - path starts with `/videos/` → `concat("https://ets.synocti.ca", http.request.uri.path)`
   - everything else → `https://ets.synocti.ca/confidentialite/`
 
 The privacy policy URL in the stores: `https://ets.synocti.ca/confidentialite/`.

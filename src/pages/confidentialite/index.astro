@@ -1,0 +1,67 @@
+---
+import Clause from '../../components/Clause.astro'
+import Legal from '../../components/Legal.astro'
+import { fr } from '../../i18n/fr'
+---
+
+<Legal t={fr} effective="16 octobre 2026">
+  <p slot="preamble">ÉTS+ est une application indépendante pour les étudiants de l'ÉTS. Elle n'est pas affiliée à l'École de technologie supérieure. Cette page dit quelles informations l'application utilise, où elles vont et comment les effacer.</p>
+
+  <Clause title="En bref">
+    <ul>
+      <li>Vos informations restent sur votre téléphone.</li>
+      <li>L'application n'a aucun serveur à elle. Elle parle directement aux services de l'ÉTS, de Microsoft et de l'ARTM.</li>
+      <li>Aucune publicité, aucune mesure d'audience, aucun pistage. Rien n'est vendu ni partagé à des fins commerciales.</li>
+    </ul>
+  </Clause>
+
+  <Clause title="Connexion">
+    <p>Vous vous connectez avec votre compte Microsoft de l'ÉTS, sur la page de connexion de Microsoft elle-même. L'application ne voit jamais votre mot de passe. Elle reçoit des jetons d'accès, qu'elle garde chiffrés sur votre téléphone et qui servent uniquement à joindre les services de l'ÉTS et votre boîte Outlook.</p>
+  </Clause>
+
+  <Clause title="Vos études">
+    <p>Vos notes, votre horaire, votre profil, vos programmes et votre solde sont lus dans les systèmes de l'ÉTS (Signets) et gardés sur votre téléphone pour s'afficher plus vite. Les dates que vous ajoutez au calendrier et le nom affiché que vous choisissez restent aussi sur votre téléphone.</p>
+  </Clause>
+
+  <Clause title="Votre courriel">
+    <p>Vos courriels sont lus et envoyés directement par le serveur Outlook de l'ÉTS. Une copie de ce qui s'affiche est gardée sur votre téléphone. Les adresses à qui vous écrivez y sont gardées pour vous les proposer la prochaine fois. Pour vous avertir d'un nouveau courriel ou d'une nouvelle note, l'application vérifie en arrière-plan, depuis votre téléphone.</p>
+  </Clause>
+
+  <Clause title="Partage d'horaire">
+    <p>Seulement si vous le demandez, votre horaire de la session et votre nom sont envoyés par votre courriel de l'ÉTS aux adresses que vous choisissez. Les horaires que d'autres vous envoient sont lus dans votre boîte de réception. Vous pouvez cesser de partager avec quelqu'un à tout moment. Un courriel déjà envoyé reste toutefois dans sa boîte.</p>
+  </Clause>
+
+  <Clause title="Localisation et transport">
+    <p>La localisation sert seulement quand vous planifiez ou suivez un trajet. Le point de départ et la destination d'un trajet que vous demandez sont envoyés au service Chrono de l'ARTM pour le calculer. Pendant le suivi d'un trajet, votre position est utilisée sur votre téléphone pour vous avertir avant votre arrêt, avec une notification visible tant que le suivi dure. Les trajets enregistrés restent sur votre téléphone, sauf si vous choisissez de les partager.</p>
+    <p>La carte vient d'OpenFreeMap, à partir des données d'OpenStreetMap. Comme pour tout site web, ce service voit l'adresse IP de votre téléphone quand il fournit la carte.</p>
+  </Clause>
+
+  <Clause title="Services de l'école">
+    <p>Moodle et les autres services de l'ÉTS s'ouvrent dans l'application. Ces sites gèrent leurs propres témoins (cookies), qui restent sur votre téléphone, comme dans un navigateur.</p>
+  </Clause>
+
+  <Clause title="Permissions">
+    <ul>
+      <li><strong>Internet</strong> : joindre les services décrits plus haut.</li>
+      <li><strong>Localisation</strong> : planifier et suivre un trajet. Facultative.</li>
+      <li><strong>Notifications</strong> : nouveaux courriels, nouvelles notes, alertes de trajet. Facultatives.</li>
+      <li><strong>Service au premier plan et démarrage</strong> : poursuivre le suivi d'un trajet et les vérifications en arrière-plan.</li>
+    </ul>
+  </Clause>
+
+  <Clause title="Effacer vos informations">
+    <p>Dans Réglages, déconnectez-vous de l'ÉTS et du courriel pour effacer vos jetons. Désinstaller l'application efface tout ce qu'elle garde sur votre téléphone. L'application ne crée aucun compte : il n'y a donc rien d'autre à supprimer.</p>
+  </Clause>
+
+  <Clause title="Enfants">
+    <p>L'application s'adresse aux étudiants de l'ÉTS et n'est pas destinée aux enfants.</p>
+  </Clause>
+
+  <Clause title="Changements">
+    <p>Si cette politique change, la nouvelle version sera publiée sur cette page, avec sa date.</p>
+  </Clause>
+
+  <Clause title="Nous joindre">
+    <p>Pour toute question : <a href="mailto:ets-plus@synocti.ca">ets-plus@synocti.ca</a> ou <a href="https://github.com/ETS-Plus/ets-plus/issues">github.com/ETS-Plus/ets-plus/issues</a>.</p>
+  </Clause>
+</Legal>

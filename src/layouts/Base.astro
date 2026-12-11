@@ -1,0 +1,65 @@
+---
+import '../styles/global.css'
+import Footer from '../components/Footer.astro'
+import Header from '../components/Header.astro'
+import type { Text } from '../i18n/fr'
+
+interface Props {
+  t: Text
+  title: string
+  description: string
+  /** This page's path and the same page's path in the other language */
+  path: string
+  alternate: string
+  /** Kept out of search results (the privacy policy); link previews still work */
+  noindex?: boolean
+}
+
+const { t, title, description, path, alternate, noindex = false } = Astro.props
+const url = (p: string) => new URL(p, Astro.site).href
+const french = t.lang.startsWith('fr') ? path : alternate
+const english = t.lang.startsWith('fr') ? alternate : path
+const image = url(`/img/og-${t.lang.slice(0, 2)}.png`)
+---
+
+<!doctype html>
+<html lang={t.lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <link rel="canonical" href={url(path)} />
+    <link rel="alternate" hreflang="fr-CA" href={url(french)} />
+    <link rel="alternate" hreflang="en-CA" href={url(english)} />
+    <link rel="alternate" hreflang="x-default" href={url(french)} />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={url(path)} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:site_name" content="ÉTS+" />
+    <meta property="og:locale" content={t.ogLocale} />
+    <meta property="og:image" content={image} />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={t.ogAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#111317" media="(prefers-color-scheme: dark)" />
+    <link rel="icon" href="/favicon.png" type="image/png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="preload" href="/fonts/RedHatDisplay.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/RedHatText.woff2" as="font" type="font/woff2" crossorigin />
+  </head>
+  <body>
+    <Header t={t} current={path} alternate={alternate} />
+    <main>
+      <slot />
+    </main>
+    <Footer t={t} />
+  </body>
+</html>

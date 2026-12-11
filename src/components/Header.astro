@@ -1,0 +1,64 @@
+---
+import type { Text } from '../i18n/fr'
+
+interface Props {
+  t: Text
+  current: string
+  /** This page in the other language */
+  alternate: string
+}
+
+const { t, current, alternate } = Astro.props
+---
+
+{/* The mark on the left, two links on the right */}
+<header class="header container">
+  <a class="brand" href={t.home}><img src="/img/icon.webp" width="32" height="32" alt="" />ÉTS+</a>
+  <nav class="nav">
+    <a href={t.privacy} aria-current={current === t.privacy ? 'page' : undefined}>{t.privacyLabel}</a>
+    <a href={alternate} hreflang={t.other.lang} lang={t.other.lang}>{t.other.label}</a>
+  </nav>
+</header>
+
+<style>
+  .header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    height: 64px;
+  }
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: 1.25rem;
+    letter-spacing: -0.02em;
+    text-decoration: none;
+  }
+
+  .brand img {
+    width: 32px;
+    height: 32px;
+    border-radius: 7px; /* the app icon's own corners */
+  }
+
+  .nav {
+    display: flex;
+    gap: 24px;
+    font-size: 0.9375rem;
+  }
+
+  .nav a {
+    text-decoration: none;
+  }
+
+  @media (max-width: 900px) {
+    .nav {
+      gap: 16px;
+    }
+  }
+</style>

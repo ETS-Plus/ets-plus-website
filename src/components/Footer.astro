@@ -1,0 +1,60 @@
+---
+import type { Text } from '../i18n/fr'
+import { MAIL, SOURCE, STUDIO } from '../site'
+
+interface Props {
+  t: Text
+}
+
+const { t } = Astro.props
+---
+
+{/* The same grid, ruled in ink */}
+<footer class="footer container">
+  <p>{t.by} <a href={STUDIO}>Studio Synocti</a></p>
+  <p class="links">
+    <a href={t.privacy}>{t.privacyLabel}</a>
+    <a href={SOURCE}>{t.source}</a>
+    <a href={`mailto:${MAIL}`}>{MAIL}</a>
+  </p>
+  <p class="note muted">{t.note}</p>
+</footer>
+
+<style>
+  .footer {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    column-gap: var(--column-gap);
+    row-gap: 24px;
+    padding-bottom: 48px;
+    font-size: 0.9375rem;
+  }
+
+  .footer::before {
+    content: '';
+    grid-column: 1 / -1;
+    height: 1px;
+    background: var(--text);
+  }
+
+  .footer > :first-child {
+    grid-column: 1 / span 3;
+  }
+
+  .links {
+    grid-column: 4 / span 5;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 24px;
+  }
+
+  .note {
+    grid-column: 9 / -1;
+  }
+
+  @media (max-width: 900px) {
+    .footer > * {
+      grid-column: 1 / -1 !important;
+    }
+  }
+</style>

@@ -1,0 +1,85 @@
+---
+// The privacy policy, laid out as synocti.ca's legal pages: two facts under the title (in effect
+// since, where to ask), the opening paragraph, then the numbered clauses (Clause) as rows.
+import Base from '../layouts/Base.astro'
+import type { Text } from '../i18n/fr'
+import { MAIL } from '../site'
+import Part from './Part.astro'
+
+interface Props {
+  t: Text
+  /** The date the policy took effect, as written in the page's language */
+  effective: string
+}
+
+const { t, effective } = Astro.props
+---
+
+<Base t={t} title={`ÉTS+ · ${t.legal.title}`} description={t.legal.description} path={t.privacy} alternate={t.other.privacy} noindex>
+  <Part id="legal" as="h1" label={t.privacyLabel} title={t.legal.title}>
+    <dl class="facts">
+      <div><dt>{t.legal.effective}</dt><dd>{effective}</dd></div>
+      <div><dt>{t.legal.questions}</dt><dd><a href={`mailto:${MAIL}`}>{MAIL}</a></dd></div>
+    </dl>
+    <div class="preamble">
+      <slot name="preamble" />
+    </div>
+    <ol class="clauses">
+      <slot />
+    </ol>
+  </Part>
+</Base>
+
+<style>
+  .facts {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: subgrid;
+    row-gap: 16px;
+    margin: 0;
+  }
+
+  .facts > div {
+    grid-column: span 3;
+    padding-top: 12px;
+    border-top: 1px solid var(--line);
+  }
+
+  .facts dt {
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    color: var(--muted);
+  }
+
+  .facts dd {
+    margin: 4px 0 0;
+  }
+
+  .preamble {
+    grid-column: 1 / span 6;
+    max-width: 62ch;
+  }
+
+  .clauses {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: subgrid;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-bottom: 1px solid var(--line);
+    counter-reset: clause;
+  }
+
+  @media (max-width: 900px) {
+    .facts,
+    .clauses {
+      grid-template-columns: 1fr;
+    }
+
+    .facts > div,
+    .preamble {
+      grid-column: 1 / -1;
+    }
+  }
+</style>

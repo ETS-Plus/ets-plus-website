@@ -1,0 +1,76 @@
+---
+// One clause of the privacy policy: a row over a grey rule, its number and heading on the left,
+// its text on the right. The numbers count themselves (a CSS counter), so clauses can move freely.
+interface Props {
+  title: string
+}
+
+const { title } = Astro.props
+---
+
+<li class="clause">
+  <h2>{title}</h2>
+  <div class="text">
+    <slot />
+  </div>
+</li>
+
+<style>
+  .clause {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: subgrid;
+    align-items: baseline;
+    row-gap: 8px;
+    padding: 24px 0;
+    border-top: 1px solid var(--line);
+  }
+
+  h2 {
+    grid-column: 1 / 4;
+    display: grid;
+    grid-template-columns: 2em 1fr;
+    align-items: baseline;
+    font-size: var(--step-1);
+    letter-spacing: -0.02em;
+  }
+
+  h2::before {
+    counter-increment: clause;
+    content: counter(clause);
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    font-weight: 400;
+    color: var(--muted);
+  }
+
+  .text {
+    grid-column: 4 / -1;
+    max-width: 62ch;
+  }
+
+  /* The clause's text comes from the page, so these reach into the slot */
+  .text > :global(* + *) {
+    margin-top: 1em;
+  }
+
+  .text :global(ul) {
+    padding-left: 1.25em;
+    list-style: disc;
+  }
+
+  .text :global(li + li) {
+    margin-top: 0.4em;
+  }
+
+  @media (max-width: 900px) {
+    .clause {
+      grid-template-columns: 1fr;
+    }
+
+    h2,
+    .text {
+      grid-column: 1 / -1;
+    }
+  }
+</style>

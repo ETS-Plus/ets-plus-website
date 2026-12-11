@@ -1,0 +1,71 @@
+---
+// A part: an ink rule, the label on the narrow column (3), the title and content on the wide one
+// (9). The content sits on a 9-column subgrid, so what goes in it lines up with the page.
+interface Props {
+  id: string
+  label: string
+  title: string
+  /** h1 when the part is the page itself (the privacy policy) */
+  as?: 'h1' | 'h2'
+}
+
+const { id, label, title, as: Title = 'h2' } = Astro.props
+---
+
+<section class:list={['part container', { page: Title === 'h1' }]} id={id} aria-labelledby={`${id}-t`}>
+  <p class="label mono">{label}</p>
+  <Title class="title" id={`${id}-t`}>{title}</Title>
+  <div class="body">
+    <slot />
+  </div>
+</section>
+
+<style>
+  .part {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    column-gap: var(--column-gap);
+    padding-bottom: var(--section);
+  }
+
+  .page {
+    padding-top: clamp(24px, 4vw, 48px);
+  }
+
+  .part::before {
+    content: '';
+    grid-column: 1 / -1;
+    height: 1px;
+    background: var(--text);
+  }
+
+  .label {
+    grid-column: 1 / span 3;
+    margin-top: 16px;
+  }
+
+  .title {
+    grid-column: 4 / -1;
+    max-width: 18ch;
+    margin-top: clamp(32px, 4vw, 56px);
+    font-size: clamp(2.25rem, 4.4vw, 4.25rem);
+  }
+
+  .body {
+    grid-column: 4 / -1;
+    display: grid;
+    grid-template-columns: subgrid;
+    row-gap: 40px;
+    margin-top: clamp(40px, 5vw, 64px);
+  }
+
+  @media (max-width: 900px) {
+    .part > * {
+      grid-column: 1 / -1;
+    }
+
+    .body {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
